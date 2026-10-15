@@ -1,4 +1,4 @@
-Enbrea.Cron provides time-zone-aware recurrence calculations using the .NET `TimeZoneInfo` class. It ensures that cron expressions are evaluated according to local calendar rules while returning absolute instants in UTC.
+Enbrea.Cron provides time-zone-aware recurrence calculations using the .NET [TimeZoneInfo](https://learn.microsoft.com/dotnet/api/system.timezoneinfo) class. It ensures that cron expressions are evaluated according to local calendar rules while returning absolute instants in UTC.
 
 A `CronExpression` is independent of time zones. A `CronSchedule` combines an expression with a required time zone and applies the appropriate conversion rules when matching or calculating occurrences.
 
