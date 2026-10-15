@@ -25,6 +25,14 @@ Or using the Package Manager Console in Visual Studio:
 Install-Package Enbrea.Cron
 ```
 
+Or add the package reference directly to your project file:
+
+``` xml
+<ItemGroup>
+  <PackageReference Include="Enbrea.Cron" Version="x.y.z" />
+</ItemGroup>
+```
+
 ## Quick start
 
 A `CronExpression` represents an immutable time-zone-independent recurrence rule. A `CronSchedule` pairs that rule with an explicit time zone. Occurrence calculations return UTC instants and use a deterministic daylight-saving-time policy.
