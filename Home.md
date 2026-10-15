@@ -33,6 +33,8 @@ Or add the package reference directly to your project file:
 </ItemGroup>
 ```
 
+Replace `x.y.z` with the desired package version.
+
 ## Quick start
 
 A `CronExpression` represents an immutable time-zone-independent recurrence rule. A `CronSchedule` pairs that rule with an explicit time zone. Occurrence calculations return UTC instants and use a deterministic daylight-saving-time policy.
