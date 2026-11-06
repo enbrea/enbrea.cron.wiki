@@ -3,6 +3,7 @@
 * [[Home]]
 * [[Parsing Cron Expressions]]
 * [[Cron Syntax]]
+* [[Human Readable Descriptions]]
 * [[Creating Schedules]]
 * [[Finding Occurrences]]
 * [[Matching Instants]]

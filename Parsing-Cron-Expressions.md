@@ -65,14 +65,17 @@ For supported values, operators, and special modifiers, see [[Cron Syntax]].
 Enbrea.Cron supports predefined macros for common recurrence patterns:
 
 ```csharp
+var minutely = CronExpression.Parse("@minutely");
 var hourly = CronExpression.Parse("@hourly");
 var daily = CronExpression.Parse("@daily");
+var weekdays = CronExpression.Parse("@weekdays");
+var weekends = CronExpression.Parse("@weekends");
 var weekly = CronExpression.Parse("@weekly");
 var monthly = CronExpression.Parse("@monthly");
 var yearly = CronExpression.Parse("@yearly");
 ```
 
-Macros are expanded into their equivalent cron expressions during parsing.
+Macros are expanded into their equivalent five-field cron expressions during parsing. `@weekdays` means midnight Monday through Friday, and `@weekends` means midnight on Saturday and Sunday. All supported macros and their expansions are listed in [[Cron Syntax]].
 
 For example:
 

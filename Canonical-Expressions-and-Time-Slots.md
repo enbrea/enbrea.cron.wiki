@@ -31,13 +31,19 @@ The canonical representation is useful for logging, diagnostics, and storing rec
 Predefined macros are expanded into their equivalent cron expressions during parsing:
 
 ```csharp
+var minutely = CronExpression.Parse("@minutely");
 var hourly = CronExpression.Parse("@hourly");
 var daily = CronExpression.Parse("@daily");
+var weekdays = CronExpression.Parse("@weekdays");
+var weekends = CronExpression.Parse("@weekends");
 var weekly = CronExpression.Parse("@weekly");
 
-Console.WriteLine(hourly.ToString()); // 0 * * * *
-Console.WriteLine(daily.ToString());  // 0 0 * * *
-Console.WriteLine(weekly.ToString()); // 0 0 * * 0
+Console.WriteLine(minutely.ToString()); // * * * * *
+Console.WriteLine(hourly.ToString());   // 0 * * * *
+Console.WriteLine(daily.ToString());    // 0 0 * * *
+Console.WriteLine(weekdays.ToString()); // 0 0 * * 1-5
+Console.WriteLine(weekends.ToString()); // 0 0 * * 6,7
+Console.WriteLine(weekly.ToString());   // 0 0 * * 0
 ```
 
 Although macros provide a convenient way to specify common recurrences, their original names are not preserved in the canonical representation.

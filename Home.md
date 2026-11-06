@@ -1,19 +1,20 @@
 ## Introduction
 
-**Enbrea.Cron** is a .NET library for parsing cron recurrence expressions, checking whether an instant matches, and enumerating occurrences. 
+**Enbrea.Cron** is a .NET library for parsing cron recurrence expressions, checking whether an instant matches, and enumerating occurrences. An optional companion package, **Enbrea.Cron.Descriptor**, generates human-readable descriptions of expressions and schedules.
 
 + Supports `.NET 10`.
-+ Parses 5-, 6-, and 7-field cron expressions, including macros such as `@daily` and `@monthly`.
++ Parses 5-, 6-, and 7-field cron expressions, including macros such as `@daily`, `@monthly`, `@weekdays`, and `@weekends`.
 + Supports cron modifiers such as `?`, `L`, `LW`, `W`, and `#`.
 + Separates cron expressions from schedules, combining a parsed expression with a required time zone.
 + Checks whether a `DateTimeOffset` instant matches a schedule.
 + Computes next and previous occurrences and enumerates occurrences in ascending or descending order.
 + Handles daylight-saving-time transitions by skipping nonexistent local times and selecting the earlier instant for ambiguous local times.
 + Supports local calendar years from `1970` through `2199`.
++ Provides optional localized, human-readable expression and schedule descriptions in nine languages via `Enbrea.Cron.Descriptor`.
 
 ## Installation
 
-Install the package from [NuGet](https://www.nuget.org/packages/Enbrea.Cron) using the .NET CLI:
+Install the core package from [NuGet](https://www.nuget.org/packages/Enbrea.Cron) using the .NET CLI:
 
 ```sh
 dotnet add package Enbrea.Cron
@@ -27,7 +28,7 @@ Install-Package Enbrea.Cron
 
 Or add the package reference directly to your project file:
 
-``` xml
+```xml
 <ItemGroup>
   <PackageReference Include="Enbrea.Cron" Version="x.y.z" />
 </ItemGroup>
@@ -35,13 +36,21 @@ Or add the package reference directly to your project file:
 
 Replace `x.y.z` with the desired package version.
 
+To generate human-readable descriptions, install the optional [Enbrea.Cron.Descriptor](https://www.nuget.org/packages/Enbrea.Cron.Descriptor/) package:
+
+```sh
+dotnet add package Enbrea.Cron.Descriptor
+```
+
+`Enbrea.Cron.Descriptor` depends on `Enbrea.Cron`, so installing it automatically includes the core package.
+
 ## Quick start
 
 A `CronExpression` represents an immutable time-zone-independent recurrence rule. A `CronSchedule` pairs that rule with an explicit time zone. Occurrence calculations return UTC instants and use a deterministic daylight-saving-time policy.
 
 The library calculates schedules; it does **not** execute jobs or manage background workers.
 
-All types are located in the `Enbrea.Cron` namespace:
+The core types are located in the `Enbrea.Cron` namespace. Descriptor extension methods and options are located in `Enbrea.Cron.Descriptor`:
 
 ### Parsing cron expressions
 
@@ -80,6 +89,20 @@ Alternatively, use an existing `TimeZoneInfo`:
 var expression = CronExpression.Parse("@daily");
 var schedule = new CronSchedule(expression, TimeZoneInfo.Utc);
 ```
+
+### Describing a cron expression
+
+With the optional `Enbrea.Cron.Descriptor` package, call `Describe()` to generate a localized description:
+
+```csharp
+using Enbrea.Cron.Descriptor;
+
+var expression = CronExpression.Parse("30 8 * * MON-FRI");
+Console.WriteLine(expression.Describe("en")); // every weekday at 08:30
+Console.WriteLine(expression.Describe("de")); // jeden Werktag um 08:30
+```
+
+A `CronSchedule` can also be described with its time zone and relative next and previous occurrences. See [[Human Readable Descriptions]].
 
 ### Matching an instant
 
@@ -146,6 +169,7 @@ Search boundaries are **inclusive at the start and exclusive at the end**: `[fro
 
 + [[Parsing Cron Expressions]]
 + [[Cron Syntax]]
++ [[Human Readable Descriptions]]
 + [[Creating Schedules]]
 + [[Finding Occurrences]]
 + [[Matching Instants]]
@@ -159,4 +183,5 @@ Search boundaries are **inclusive at the start and exclusive at the end**: `[fro
 ## Releases
 
 + [Enbrea.Cron on NuGet](https://www.nuget.org/packages/Enbrea.Cron/)
++ [Enbrea.Cron.Descriptor on NuGet](https://www.nuget.org/packages/Enbrea.Cron.Descriptor/)
 + [Changelog](https://github.com/enbrea/enbrea.cron/blob/develop/CHANGELOG.md)

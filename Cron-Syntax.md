@@ -175,6 +175,9 @@ Macro                  | Expansion
 `@weekly`              | `0 0 * * 0`
 `@daily`, `@midnight`  | `0 0 * * *`
 `@hourly`              | `0 * * * *`
+`@minutely`            | `* * * * *`
+`@weekdays`            | `0 0 * * 1-5`
+`@weekends`            | `0 0 * * 6,7`
 
 For example:
 
@@ -186,6 +189,8 @@ var expression = CronExpression.Parse("@daily");
 Console.WriteLine(expression.ToString()); // 0 0 * * *
 ```
 
+`@minutely` runs every minute; `@weekdays` runs at midnight Monday through Friday; and `@weekends` runs at midnight on Saturday and Sunday. Macros are case-insensitive and expand to **five-field** expressions (with second zero). Their times are interpreted in the time zone of a `CronSchedule`.
+
 The original macro name is not retained. `ToString()` returns the canonical expanded expression.
 
 See [[Canonical Expressions and Time Slots]] for more information.
@@ -196,6 +201,8 @@ The following expressions demonstrate common scheduling scenarios:
 
 ```text
 * * * * *                  # Every minute
+0 0 * * 1-5                # Midnight Monday through Friday (@weekdays)
+0 0 * * 6,7                # Midnight Saturday and Sunday (@weekends)
 */15 * * * *               # Every 15 minutes
 0 */2 * * *                # Every two hours
 30 8 * * MON-FRI           # Monday to Friday at 08:30

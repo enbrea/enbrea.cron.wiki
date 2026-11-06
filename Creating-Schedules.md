@@ -125,6 +125,12 @@ All occurrences are returned as UTC instants. Search intervals are inclusive at 
 
 See [[Finding Occurrences]] for next, previous, and enumerated occurrence calculations.
 
+## Describing schedules
+
+The optional `Enbrea.Cron.Descriptor` package can describe a schedule in a chosen language, including its configured time zone and relative previous and next occurrences. For reproducible output, pass a `ReferenceTimeUtc` through `CronDescriptorOptions`.
+
+See [[Human Readable Descriptions]] for installation, examples, and limitations.
+
 ## Persisting schedules
 
 `CronSchedule` does not provide built-in persistence or serialization functionality. To store a schedule, persist its cron expression and time-zone identifier separately.

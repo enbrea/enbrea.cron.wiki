@@ -1,7 +1,7 @@
 
 # API Overview
 
-All public types are in the `Enbrea.Cron` namespace. The API consists of two immutable classes and one enum for controlling occurrence order.
+The core package, `Enbrea.Cron`, exposes two immutable classes and an enum in the `Enbrea.Cron` namespace. The optional `Enbrea.Cron.Descriptor` package adds extension methods and description options in the `Enbrea.Cron.Descriptor` namespace.
 
 ## CronExpression
 
@@ -42,6 +42,21 @@ Defines the order in which matching occurrences are returned.
 
 + `Ascending` returns occurrences from earliest to latest (default).
 + `Descending` returns occurrences from latest to earliest.
+
+## Enbrea.Cron.Descriptor
+
+The optional descriptor package adds human-readable descriptions without changing cron parsing or schedule evaluation.
+
++ `CronExpression.Describe(string language)` generates a localized description of the recurrence pattern.
++ `CronExpression.Describe(CronDescriptorOptions options = null)` uses a set of descriptor options or defaults to English.
++ `CronSchedule.Describe(string language)` includes the expression, time-zone ID, and relative next and previous occurrences.
++ `CronSchedule.Describe(CronDescriptorOptions options = null)` allows a fixed reference time and language selection.
++ `CronDescriptorOptions.Language` selects one of nine ISO 639-1 language codes (`en`, `de`, `fr`, `it`, `pt`, `ru`, `es`, `tr`, `uk`); unsupported values fall back to English.
++ `CronDescriptorOptions.ReferenceTimeUtc` optionally specifies the reference instant for schedule descriptions; otherwise, the current UTC instant is used.
+
+The `Describe()` overloads are extension methods available after referencing `Enbrea.Cron.Descriptor` and adding `using Enbrea.Cron.Descriptor;`. Not every valid cron pattern receives a fully natural-language description; unsupported patterns use a localized generic description containing the canonical expression.
+
+See [[Human Readable Descriptions]] for examples, limitations, and relative occurrence behavior.
 
 ## Scope
 
