@@ -2,7 +2,7 @@
 
 **Enbrea.Cron** is a .NET library for parsing cron recurrence expressions, checking whether an instant matches, and enumerating occurrences. An optional companion package, **Enbrea.Cron.Descriptor**, generates human-readable descriptions of expressions and schedules.
 
-+ Supports `.NET 10`.
++ Supports `.NET 11` and `.NET 10`.
 + Parses 5-, 6-, and 7-field cron expressions, including macros such as `@daily`, `@monthly`, `@weekdays`, and `@weekends`.
 + Supports cron modifiers such as `?`, `L`, `LW`, `W`, and `#`.
 + Separates cron expressions from schedules, combining a parsed expression with a required time zone.
